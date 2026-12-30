@@ -4,19 +4,8 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
-from urllib.error import URLError
 
-from update_profile import (
-    FILES,
-    ROOT,
-    STARDIVE,
-    Profile,
-    collect,
-    contributor_position,
-    render,
-    update,
-)
+from update_profile import FILES, ROOT, STARDIVE, Profile, collect, render, update
 
 
 def node(repo, number, state, stars=9, visibility="PUBLIC", title="Fix a race"):
@@ -54,49 +43,22 @@ def profile(*nodes):
 
 
 class ProfileTests(unittest.TestCase):
-    @patch("update_profile.github_json")
-    def test_contributor_note_tracks_github_independently_of_pr_count(self, api):
-        rows = [{"login": f"dev{i}", "contributions": 20 - i} for i in range(10)]
-        pulls, repos = collect(lambda _: page([node(STARDIVE, 813, "MERGED")]))
-        api.return_value = [*rows[:7], {"login": "LonelyHTY", "contributions": 13}, *rows[8:]]
-        current = Profile(pulls, repos, date.today(), position=contributor_position())
-        api.assert_called_once_with(f"https://api.github.com/repos/{STARDIVE}/contributors?per_page=10")
-        en, zh = (current.sections(name)["project"] for name in FILES[:2])
-        self.assertEqual(current.position, 8)
-        self.assertIn("Top 10 contributor by commit count", en)
-        self.assertNotIn("#8", en)
-        self.assertIn("1 merged PR", en)
-        self.assertIn("贡献者前十", zh)
-        self.assertNotIn("第 8", zh)
-        self.assertIn("1 个 PR 已合并", zh)
-        api.return_value = [*rows[:9], {"login": "lonelyhty", "contributions": 11}]
-        self.assertEqual(contributor_position(), 10)
-        api.return_value = rows
-        following = Profile(pulls, repos, date.today(), position=contributor_position())
-        for name in FILES[:2]:
-            text = render((ROOT / name).read_text(encoding="utf-8"), current.sections(name))
-            self.assertIn("StarDive/contributors?per_page=10", text)
-            text = render(text, following.sections(name))
-            self.assertNotIn("StarDive/contributors?per_page=10", text)
-            self.assertIn("StarDive/pulls?", text)
-
-    @patch("update_profile.github_json")
-    def test_omit_ranking_on_missing_or_unusable_contributor_data(self, api):
-        mine = {"login": "lonelyhty", "contributions": 1}
-        for data in (
-            None,
-            [],
-            [mine],
-            [mine] * 10,
-            [mine] + [None] * 9,
-            [mine] + [{"login": f"dev{i}", "contributions": 10 - i} for i in range(9)],
-            {"message": "Unavailable"},
+    def test_stardive_milestone_survives_later_refreshes(self):
+        first = node(STARDIVE, 813, "MERGED", 900)
+        current = profile(first)
+        more = [first, node(STARDIVE, 999, "MERGED", 1200)]
+        later = Profile(*collect(lambda _: page(more)), date(2028, 1, 1))
+        for name, milestone, count in (
+            ("README.md", "Became a top 10 contributor in December 2026", "2 merged PRs"),
+            ("README.zh-CN.md", "2026 年 12 月进入贡献者前十", "2 个 PR 已合并"),
         ):
-            with self.subTest(data=data):
-                api.return_value = data
-                self.assertIsNone(contributor_position())
-        api.side_effect = URLError("offline")
-        self.assertIsNone(contributor_position())
+            text = render((ROOT / name).read_text(encoding="utf-8"), current.sections(name))
+            self.assertEqual(text.count(milestone), 1)
+            text = render(text, later.sections(name))
+            self.assertEqual(text.count(milestone), 1)
+            self.assertIn(count, text)
+            self.assertIn("1,200 stars", text)
+            self.assertNotIn("/contributors?per_page=", text)
 
     def test_public_only_across_pages_and_no_double_counting(self):
         pages = {

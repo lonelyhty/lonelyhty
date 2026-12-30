@@ -6,23 +6,31 @@
   <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-Hi, I’m **Tianyu** (胡天禹). I work on the Windows client and model benchmarks for [StarDive](https://github.com/starixs/StarDive), a voice-controlled desktop assistant.
+Hi, I’m **Tianyu Hu** (胡天禹). I like making small browser games, building tools for everyday tasks, and contributing to open source. I mostly write JavaScript and Python.
 
-**The 30 missing failures** · `Python`
+### What I like to build
 
-While testing the benchmark exporter, I removed the `find` scenario from a copy of a report. The score jumped from `120/150` to `120/120` without a single new run. The [exporter now checks the test plan](https://github.com/starixs/StarDive/pull/813) and flags missing scenarios before writing a summary.
+**Browser games.** My favorite part is tuning how the controls feel. Say you press jump a few frames before landing. How long should the game remember that input? Too short and it feels like the game ignored you. Too long and you get a surprise second jump.
 
-**A race between two voice calls** · `JavaScript`
+**Small tools.** I’ve worked on a study app for computer science exams and a browser extension for managing old chats. For the extension, I wanted to see exactly which conversations I’d selected before confirming a batch and to be able to stop it halfway through.
 
-What happens if you cancel a call, start another, and then grant microphone access to the first one? I [scoped cleanup to each call](https://github.com/starixs/StarDive/pull/387). My regression test checks that the old audio track stops while the new one stays live.
+### Open source
+
+When I find a bug, I try to reproduce it with the smallest example I can. That example often becomes the regression test in my PR.
+
+- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — Searching for `title:xz` lost the title filter. I kept the filter attached to the term and added a message explaining why the query was too short.
+- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — I adjusted the layout of two pin editors so the input fields stay visible when Windows scales up the display.
+
+I also work on the Windows client and model benchmarks for **[StarDive](https://github.com/starixs/StarDive)**, a voice-controlled desktop assistant.
+
+- **Microphone access.** What happens when you start a new call before the first microphone request returns? I [scoped cleanup to each call](https://github.com/starixs/StarDive/pull/387) and tested that the old audio track stops while the new one stays live.
+- **Benchmark results.** Removing one scenario from a copy of a report made the score jump from `120/150` to `120/120`. I [changed the exporter](https://github.com/starixs/StarDive/pull/813) to check for missing scenarios against the test plan.
 
 <!-- profile:project -->
 
-<sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 merged PRs</a> · <a href="https://api.github.com/repos/starixs/StarDive/contributors?per_page=10">Top 10 contributor by commit count</a></sub>
+<sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 merged PRs</a> · Became a top 10 contributor in December 2026</sub>
 
 <!-- /profile:project -->
-
-Elsewhere, I’ve fixed [title searches in Lobsters](https://github.com/lobsters/lobsters/pull/2053) and [clipped input fields in Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629).
 
 ### Pull requests
 

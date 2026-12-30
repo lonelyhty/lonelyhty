@@ -6,23 +6,31 @@
   <a href="./README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-你好，我是**胡天禹**。最近在为语音桌面助手 [StarDive](https://github.com/starixs/StarDive) 改进 Windows 客户端和模型评测工具。
+你好，我是**胡天禹**。我喜欢做网页小游戏，给自己写些顺手的小工具，也经常给开源项目提 PR。平时用得最多的是 JavaScript 和 Python。
 
-**评测报告里消失的 30 次失败** · `Python`
+### 平时喜欢做什么
 
-我在一份评测报告副本里删掉了整组 `find` 场景。一次测试都没重跑，结果就从 `120/150` 变成了 `120/120`。我改了[导出逻辑](https://github.com/starixs/StarDive/pull/813)，生成摘要前先对照测试计划，发现缺了场景就报错。
+**网页小游戏。** 我最喜欢琢磨操作手感。角色还差几帧才落地，玩家就按了跳跃键，游戏该把这次输入记多久？时间太短，明明按了却没跳。时间太长，角色又会莫名其妙多跳一下。调这几帧的过程对我来说挺有意思。
 
-**迟到的麦克风授权** · `JavaScript`
+**日常小工具。** 我做过刷计算机考研 408 真题的小程序，也写过整理历史对话的浏览器扩展。给扩展加批量操作时，我希望点确认前能看清选中了哪些对话，执行到一半也能随时停下来。
 
-如果取消通话后又开了一通，这时上一次的麦克风授权才返回，会发生什么？我让[每次通话只清理自己的资源](https://github.com/starixs/StarDive/pull/387)，再用两条模拟音轨做回归测试，确认旧音轨已停止，新通话还能继续收音。
+### 开源贡献
+
+遇到一个 bug，我喜欢先找个尽可能简单的例子把它复现出来。等到提 PR 时，这个例子往往就成了回归测试。
+
+- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — 搜 `title:xz` 时，解析器会丢掉标题筛选条件。我让它保留这个条件，并提示用户关键词太短。
+- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — 在 Windows 上调大显示缩放比例后，引脚编辑器的输入框会被裁掉一截。我调整了布局和边距，让十进制和浮点数输入框都能完整显示。
+
+我也在为语音桌面助手 **[StarDive](https://github.com/starixs/StarDive)** 改进 Windows 客户端和模型评测工具。下面两个问题让我印象很深。
+
+- **迟到的麦克风授权。** 取消通话后又开了一通，这时上一次的授权才返回。我让[每次通话只清理自己的资源](https://github.com/starixs/StarDive/pull/387)，再用两条模拟音轨验证旧音轨已停止，新通话还能继续收音。
+- **消失的 30 次失败。** 我在评测报告副本里删掉一组场景，没重跑测试，结果就从 `120/150` 变成了 `120/120`。我改了[导出逻辑](https://github.com/starixs/StarDive/pull/813)，生成摘要前先对照测试计划检查有没有遗漏。
 
 <!-- profile:project -->
 
-<sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 个 PR 已合并</a> · <a href="https://api.github.com/repos/starixs/StarDive/contributors?per_page=10">贡献者前十（按提交数）</a></sub>
+<sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 个 PR 已合并</a> · 2026 年 12 月进入贡献者前十</sub>
 
 <!-- /profile:project -->
-
-我还修过 [Lobsters](https://github.com/lobsters/lobsters/pull/2053) 的搜索筛选问题，也调整过 [Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) 的布局，让输入框在 Windows 放大显示时不再被裁掉。
 
 ### PR 记录
 

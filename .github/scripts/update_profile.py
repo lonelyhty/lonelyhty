@@ -7,14 +7,12 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 NOTES = json.loads(Path(__file__).with_name("pr_notes.json").read_text(encoding="utf-8"))
 FILES = ("README.md", "README.zh-CN.md", "OPEN_SOURCE_RESUME.md")
 STARDIVE = "starixs/StarDive"
-CONTRIBUTORS = f"https://api.github.com/repos/{STARDIVE}/contributors?per_page=10"
 STATES = ("MERGED", "OPEN", "CLOSED")
 SEARCH = "https://github.com/search?q=is%3Apr+author%3Alonelyhty+is%3Apublic"
 QUERY = """
@@ -53,10 +51,10 @@ class Pull:
         return re.sub(r"[^\w\s.,，。！、-]|_", lambda m: f"&#{ord(m[0])};", text)
 
 
-def github_json(url, data=None):
+def fetch_page(cursor):
     request = Request(
-        url,
-        data=data,
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": {"after": cursor}}).encode(),
         headers={
             "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
             "Content-Type": "application/json",
@@ -65,35 +63,6 @@ def github_json(url, data=None):
     )
     with urlopen(request, timeout=30) as response:
         return json.load(response)
-
-
-def fetch_page(cursor):
-    data = json.dumps({"query": QUERY, "variables": {"after": cursor}}).encode()
-    return github_json("https://api.github.com/graphql", data)
-
-
-def contributor_position():
-    """Return the 1-based position in the REST list, not the co-author-inclusive Insights graph."""
-    try:
-        rows = github_json(CONTRIBUTORS)
-    except (URLError, OSError, ValueError):
-        print("Contributor data unavailable. Omitting the ranking for this refresh.")
-        return None
-    if not isinstance(rows, list) or len(rows) != 10:
-        return None
-    positions = {}
-    previous = None
-    for index, row in enumerate(rows, 1):
-        if not isinstance(row, dict):
-            return None
-        login, count = row.get("login"), row.get("contributions")
-        if not isinstance(login, str) or not login or login.casefold() in positions:
-            return None
-        if type(count) is not int or count < 1 or (previous is not None and count > previous):
-            return None
-        positions[login.casefold()] = index
-        previous = count
-    return positions.get("lonelyhty")
 
 
 def collect(fetch):
@@ -161,9 +130,8 @@ def upstream(repo):
 
 
 class Profile:
-    def __init__(self, pulls, repos, today, *, position=None):
+    def __init__(self, pulls, repos, today):
         self.today = today
-        self.position = position
         self.repos = repos
         self.total = len(pulls)
         self.groups = {s: defaultdict(list) for s in STATES}
@@ -179,11 +147,9 @@ class Profile:
         url = f"{base}/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged"
         n = self.voice["MERGED"]
         label = f"{n} 个 PR 已合并" if zh else counted(n, "merged PR")
-        line = f'<sub>StarDive · <a href="{url}">{label}</a>'
-        if self.position is not None and 1 <= self.position <= 10:
-            rank = "贡献者前十（按提交数）" if zh else "Top 10 contributor by commit count"
-            line += f' · <a href="{CONTRIBUTORS}">{rank}</a>'
-        return line + "</sub>"
+        # A dated milestone, independent of the current contributor list.
+        milestone = "2026 年 12 月进入贡献者前十" if zh else "Became a top 10 contributor in December 2026"
+        return f'<sub>StarDive · <a href="{url}">{label}</a> · {milestone}</sub>'
 
     def stardive(self):
         query = f"https://github.com/{STARDIVE}/pulls?q=is%3Apr+author%3Alonelyhty"
@@ -294,7 +260,7 @@ def update(profile, root=ROOT):
 def main():
     pulls, repos = collect(fetch_page)
     today = datetime.now(timezone(timedelta(hours=8))).date()
-    profile = Profile(pulls, repos, today, position=contributor_position())
+    profile = Profile(pulls, repos, today)
     changed = update(profile)
     print(
         f"{profile.total} public PRs, {profile.amount}, {len(profile.merged)} merged-into repos, "
