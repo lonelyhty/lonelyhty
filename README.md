@@ -8,6 +8,8 @@
 
 Hi, I’m **Tianyu Hu** (胡天禹). I like making small browser games, building tools for everyday tasks, and contributing to open source. I mostly write JavaScript and Python.
 
+**Portfolio** · [738005.xyz](https://738005.xyz/) — Play *AEROCITY*, *WaveRider* and more in your browser.
+
 ### What I like to build
 
 **Browser games.** My favorite part is tuning how the controls feel. Say you press jump a few frames before landing. How long should the game remember that input? Too short and it feels like the game ignored you. Too long and you get a surprise second jump.
@@ -16,21 +18,24 @@ Hi, I’m **Tianyu Hu** (胡天禹). I like making small browser games, building
 
 ### Open source
 
-When I find a bug, I try to reproduce it with the smallest example I can. That example often becomes the regression test in my PR.
+#### [StarDive](https://github.com/starixs/StarDive)
 
-- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — Searching for `title:xz` lost the title filter. I kept the filter attached to the term and added a message explaining why the query was too short.
-- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — I adjusted the layout of two pin editors so the input fields stay visible when Windows scales up the display.
+StarDive lets you control your desktop by voice. I work on the Windows client in JavaScript and the model evaluation tools in Python. I usually start with the smallest example that reproduces a bug, then turn it into a regression test.
 
-I also work on the Windows client and model benchmarks for **[StarDive](https://github.com/starixs/StarDive)**, a voice-controlled desktop assistant.
-
-- **Microphone access.** What happens when you start a new call before the first microphone request returns? I [scoped cleanup to each call](https://github.com/starixs/StarDive/pull/387) and tested that the old audio track stops while the new one stays live.
-- **Benchmark results.** Removing one scenario from a copy of a report made the score jump from `120/150` to `120/120`. I [changed the exporter](https://github.com/starixs/StarDive/pull/813) to check for missing scenarios against the test plan.
+- **Voice input.** Cancelling [dictation](https://github.com/starixs/StarDive/pull/320) or a [voice call](https://github.com/starixs/StarDive/pull/387) while Windows was asking for microphone access left the text box locked. My test starts a second call before the first permission request returns, then checks that only the old audio track stops.
+- **Replay files.** A brief file lock could leave a new recording missing from the replay index. I [added a bounded retry](https://github.com/starixs/StarDive/pull/811) and verified that a persistent lock leaves the original index intact.
+- **Model benchmarks.** Removing one scenario from a copy of a report made the score jump from `120/150` to `120/120`. I [added a check against the test plan](https://github.com/starixs/StarDive/pull/813) and verified that all 26 summaries from 14 published reports stayed byte-for-byte identical.
 
 <!-- profile:project -->
 
 <sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 merged PRs</a> · Became a top 10 contributor in December 2026</sub>
 
 <!-- /profile:project -->
+
+#### Other contributions
+
+- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — Searching for `title:xz` lost the title filter. I kept the filter attached to the term and added a message explaining why the query was too short.
+- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — I adjusted the layout of two pin editors so the input fields stay visible when Windows scales up the display.
 
 ### Pull requests
 

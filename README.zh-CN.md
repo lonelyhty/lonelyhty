@@ -8,6 +8,8 @@
 
 你好，我是**胡天禹**。我喜欢做网页小游戏，给自己写些顺手的小工具，也经常给开源项目提 PR。平时用得最多的是 JavaScript 和 Python。
 
+**个人作品集** · [738005.xyz](https://738005.xyz/) — 可以直接在浏览器里玩《云际之城》《浪行者》等小游戏。
+
 ### 平时喜欢做什么
 
 **网页小游戏。** 我最喜欢琢磨操作手感。角色还差几帧才落地，玩家就按了跳跃键，游戏该把这次输入记多久？时间太短，明明按了却没跳。时间太长，角色又会莫名其妙多跳一下。调这几帧的过程对我来说挺有意思。
@@ -16,21 +18,24 @@
 
 ### 开源贡献
 
-遇到一个 bug，我喜欢先找个尽可能简单的例子把它复现出来。等到提 PR 时，这个例子往往就成了回归测试。
+#### [StarDive](https://github.com/starixs/StarDive)
 
-- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — 搜 `title:xz` 时，解析器会丢掉标题筛选条件。我让它保留这个条件，并提示用户关键词太短。
-- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — 在 Windows 上调大显示缩放比例后，引脚编辑器的输入框会被裁掉一截。我调整了布局和边距，让十进制和浮点数输入框都能完整显示。
+StarDive 是一款可以用语音控制电脑的桌面助手。我主要用 JavaScript 改进 Windows 客户端，用 Python 完善模型评测工具。遇到 bug 时，我喜欢先找个尽可能简单的例子复现它，再把这个例子写成回归测试。
 
-我也在为语音桌面助手 **[StarDive](https://github.com/starixs/StarDive)** 改进 Windows 客户端和模型评测工具。下面两个问题让我印象很深。
-
-- **迟到的麦克风授权。** 取消通话后又开了一通，这时上一次的授权才返回。我让[每次通话只清理自己的资源](https://github.com/starixs/StarDive/pull/387)，再用两条模拟音轨验证旧音轨已停止，新通话还能继续收音。
-- **消失的 30 次失败。** 我在评测报告副本里删掉一组场景，没重跑测试，结果就从 `120/150` 变成了 `120/120`。我改了[导出逻辑](https://github.com/starixs/StarDive/pull/813)，生成摘要前先对照测试计划检查有没有遗漏。
+- **迟到的麦克风授权。** Windows 还在询问麦克风权限时，取消[单次录音](https://github.com/starixs/StarDive/pull/320)或[语音通话](https://github.com/starixs/StarDive/pull/387)会导致输入框一直锁着。我修复了取消逻辑，还在测试里故意让旧授权等到新通话开始后才返回，确认只有旧音轨会停止。
+- **回放列表里少了一段录音。** 录音已经写好了，但 Windows 上的读取程序短暂占用了索引文件，列表没能更新。我给[索引替换加了有限次重试](https://github.com/starixs/StarDive/pull/811)，也验证了文件一直被占用时原索引仍然完整。
+- **评测报告里消失的 30 次失败。** 从报告副本中删掉一组场景，结果就从 `120/150` 变成了 `120/120`。我让[导出程序先核对测试计划](https://github.com/starixs/StarDive/pull/813)，再用 14 份已发布报告做回归，确认生成的 26 份摘要与原来逐字节一致。
 
 <!-- profile:project -->
 
 <sub>StarDive · <a href="https://github.com/starixs/StarDive/pulls?q=is%3Apr+author%3Alonelyhty+is%3Amerged">12 个 PR 已合并</a> · 2026 年 12 月进入贡献者前十</sub>
 
 <!-- /profile:project -->
+
+#### 其他贡献
+
+- **[Lobsters](https://github.com/lobsters/lobsters/pull/2053) · Ruby** — 搜 `title:xz` 时，解析器会丢掉标题筛选条件。我让它保留这个条件，并提示用户关键词太短。
+- **[Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution/pull/2629) · Java Swing** — 在 Windows 上调大显示缩放比例后，引脚编辑器的输入框会被裁掉一截。我调整了布局和边距，让十进制和浮点数输入框都能完整显示。
 
 ### PR 记录
 
