@@ -8,11 +8,11 @@
 
 Hi, I’m **Tianyu Hu** (胡天禹). I like making small browser games, building tools for everyday tasks, and contributing to open source. I mostly write JavaScript and Python.
 
-**Portfolio** · [738005.xyz](https://738005.xyz/) — Play *AEROCITY*, *WaveRider* and more in your browser.
+**Portfolio** [738005.xyz](https://738005.xyz/)　·　**Douyin** [胡帅某](https://www.douyin.com/user/MS4wLjABAAAAvuPnVSOnUowtqw98djzm4hc64mGQhmO3B5L534CK2V7tgM-b0yu4a2hfslCjxWQV)
 
 ### What I like to build
 
-**Browser games.** My favorite part is tuning how the controls feel. Say you press jump a few frames before landing. How long should the game remember that input? Too short and it feels like the game ignored you. Too long and you get a surprise second jump.
+**Browser games.** You can play *AEROCITY* and *WaveRider* on my site. My favorite part of making games is tuning how the controls feel. Say you press jump a few frames before landing. How long should the game remember that input? Too short and it feels like the game ignored you. Too long and you get a surprise second jump.
 
 **Small tools.** I’ve worked on a study app for computer science exams and a browser extension for managing old chats. For the extension, I wanted to see exactly which conversations I’d selected before confirming a batch and to be able to stop it halfway through.
 
